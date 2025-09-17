@@ -1,0 +1,85 @@
+{% extends "base.html" %} 
+{% load static %}
+
+{% block title %}profile{% endblock title %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 700px;">
+    <h3 class="mb-3 text-center">User Profile</h3>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+       
+        
+            <div class="d-flex align-items-center gap-4 flex-wrap">
+                <label for="image-input" class="m-0" style="cursor: pointer;">
+                    <img id="profile-preview" src="{{ profile.image.url }}" class="rounded" style="width: 180px; height: 180px; object-fit: cover;" alt="Profile Picture">
+                </label>
+                <div class="flex-grow-1">
+                    
+                    <ul class="list-group mb-3">
+                        <li class="list-group-item"><strong>Username:</strong> {{ profile.user.username }}</li>
+                        <li class="list-group-item"><strong>Email:</strong> {{ profile.user.email }}</li>
+                        <li class="list-group-item"><strong>Phone:</strong> {{ profile.user.phone }}</li>
+                        <li class="list-group-item"><strong>Date Joined:</strong> {{ profile.user.date_joined|date:"Y-m-d H:i" }}</li>
+                    </ul>
+                    <form method="POST" enctype="multipart/form-data" class="mt-2">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            {{ form.image }}
+                        </div>
+                        <button class='btn btn-primary' type="submit">save</button>
+                    </form>
+                    <a class="mt-4" href="{% url 'address_fun' %}">
+                        <button class='btn btn-outline-info mt-4' type="submit">Add Address</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    <div class="mt-4">
+        <h5 class="text-center text-success">Saved Addresses</h5>
+        {% if address %}
+            <ul class="list-group mb-3">
+                
+                    <li class="list-group-item text-center ">
+                        <strong>{{ address.name }}</strong><br>
+                        {{ address.locality }}, {{ address.city }}, {{ address.state }} - {{ address.pincode }}<br>
+                        Phone: {{ address.phone }}
+                        <a href="{% url 'updateaddress' address.pk %}" class="btn btn-danger">update</a>
+                    </li>
+                
+            </ul>
+           
+        {% else %}
+            <p class="text-muted ">No addresses added yet.</p>
+        {% endif %}
+    </div>
+    </div>
+</div>
+
+{% endblock content %}
+{% block scripts %}
+<script>
+  const input = document.getElementById('image-input');
+  const preview = document.getElementById('profile-preview');
+
+  if (input && preview) {
+    input.addEventListener('change', function () {
+      const file = this.files && this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        preview.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+</script>
+{% endblock scripts %}

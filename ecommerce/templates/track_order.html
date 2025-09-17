@@ -1,0 +1,50 @@
+{% extends "base.html" %} 
+{% load static %}
+
+{% block title %}Track order{% endblock title %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/track_order.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <button class="btn btn-danger">
+        <a class="pyment_btn" href="{% url 'home' %}">Home</a>
+    </button>
+    <div class="row justify-content-center">
+       
+        <div class="col-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4  class="text-center order"> Order Status</h4>
+                </div>
+                <div class="card-body">
+                    <h1>order details</h1>
+                    {% for i in order %}
+                   
+                   <h2>product: {{ i.product.title }}</h2>
+                   <p><strong>Quantity:</strong> {{ i.quantity }}</p>
+                   <p><strong>Total:</strong> {{ i.total_price }}</p>
+                   <p><strong>Ordered On:</strong> {{ i.added_date }}</p>
+                    <p><strong>Status:</strong>
+                     <span class="badge
+                     {% if i.status == 'pending' %} bg-warning
+                     {% elif i.status == 'processing' %} bg-info
+                     {% elif i.status == 'shipped' %} bg-primary
+                     {% elif i.status == 'delivered' %} bg-success
+                     {% elif i.status == 'cancelled' %} bg-danger
+                     {% endif %}">
+                     {{ i.get_status_display }}
+                 </span>
+             </p>
+
+                   {% endfor %}
+
+                </div>
+        </div>
+    </div>
+
+</div>
+<br>
+<br>
+{% endblock content%}

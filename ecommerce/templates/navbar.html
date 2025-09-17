@@ -1,0 +1,84 @@
+{% load static %}
+
+<div class="container-fluid">
+        <nav class="navbar navbar-expand-lg bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+        <img src="{% static '/images/logo/logo.png' %}" alt="logo" width"100" height="80">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        {% if request.session.username %}
+        <li class="nav-item">
+         
+          <a class="nav-link active text-white"  aria-current="page" href="/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="{% url 'about' %}">About</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link text-white "  href="{% url 'contact' %}">Contact</a>
+        </li>
+        <li class="nav-item dropdown ">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Products
+          </a>
+          <ul class="dropdown-menu bg-dark">
+            <li><a class="dropdown-item text-white" href="{% url 'category' 'BR' %}">Biriyani</a></li>
+            <li><a class="dropdown-item text-white" href="{% url 'category' 'JC' %}">Juice</a></li>
+            <li><a class="dropdown-item text-white" href="{% url 'category' 'CD' %}">cool drinks</a></li>
+            <li><a class="dropdown-item text-white" href="{% url 'category' 'BG' %}">Burger</a></li>
+            <li><a class="dropdown-item text-white" href="{% url 'category' 'ML' %}">Meals</a></li>
+            <li><a class="dropdown-item text-white" href="{% url 'category' 'IC' %}">Ice creams</a></li>
+            <li><a class="dropdown-item text-white" href="{% url 'category' 'TE' %}">Tea</a></li>
+
+          </ul>
+        </li>
+      
+       
+      </ul>
+      <form class="d-flex me-5" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+      
+      
+        <!-- User is logged in -->
+        <ul class="nav-item dropdown me-5">
+           <a class="nav-link dropdown-toggle text-warning" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <b>  {{ request.session.username }}</b>
+          </a>
+          
+          <ul class="dropdown-menu bg-dark">
+            <li><a class="dropdown-item text-white" href="{% url 'profile_fun' %}">Profile</a></li>
+            <li><a class="dropdown-item text-white" href="#">Orders</a></li>
+            <li><a class="dropdown-item text-white" href="{% url 'email_change' %}">Email</a></li>
+            <li><a class="dropdown-item text-white" href="{% url 'userlogout' %}">Logout</a></li>
+          </ul>  
+        </ul>
+        <ul class="navbar-nav me-auto  mb-lg-0 ms-">
+          <li class="nav-item">
+            <a href="{% url 'view_cart' %}" class="nav-link text-white mb-3" >Cart</a> 
+          </li> 
+          <li class="nav-item">
+            <a class="nav-link text-white mb-3">Wishlist</a> 
+          </li>
+        </ul>
+      {% else %}
+        <!-- User is not logged in -->
+        <ul class="navbar-nav me-auto mb-lg-0 ms-">
+          <li class="nav-item">
+            <a class="nav-link text-white mb-3" href="{% url 'userlogin' %}">Login</a> 
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white mb-3" href="{% url 'userregistration' %}">Register</a> 
+          </li>
+        </ul>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+    </div>

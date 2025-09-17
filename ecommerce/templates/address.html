@@ -1,0 +1,26 @@
+{% extends "base.html" %} 
+{% load static %}
+
+{% block title %}Details{% endblock title %}
+
+{% block content %}
+<div class="container">
+    <h1 class="text-center text-success fs-1 mt-3">Address</h1>
+    <style>
+        /* Page-scoped: make all labels in this form green */
+        #address-form label { color: #198754; }
+    </style>
+    <div class="row  d-flex justify-content-center mt-1 align-content-center">
+        <div class="col-6 mt-0">
+        <form id="address-form" method="post">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit" class="btn btn-outline-info">save</button>
+        </form>
+    </div>
+    </div>
+   
+</div>
+
+
+{% endblock content %}

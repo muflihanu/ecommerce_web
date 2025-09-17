@@ -1,0 +1,24 @@
+{% extends "base.html" %} 
+{% load static %}
+
+{% block title %}update Addess{% endblock title %}
+
+{% block content %}
+<div class="container">
+    <div class="row d-flex align-content-center justify-content-center">
+        <div class="col-6 ">
+        <form  method="post" class="form-control">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit" class="btn btn-outline-info">save</button>
+            <br>
+            <a href="{% url 'profile_fun' %}">
+            <button class="btn btn-outline-danger">Back</button>
+        </a>
+
+        </form>
+    </div>
+    </div>
+</div>
+
+{% endblock content %}

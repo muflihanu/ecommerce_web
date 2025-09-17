@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Your Cart{% endblock title %}
+
+{% block content %}
+<div class="container mt-4 mb-5" style="max-width:800px; margin:auto;">
+    <h2 class="text-center text-success mb-4">Your Cart</h2>
+    {% if cart_items %}
+        {% for item in cart_items %}
+        <div class="card mb-4 shadow-sm">
+            <div class="row g-0 align-items-center">
+                <!-- Image Section -->
+                <div class="col-md-4 mt-2 d-flex justify-content-center align-items-center">
+                    <img src="{{ item.product.product_image.url }}"
+                         alt="{{ item.product.title }}"
+                         class="img-fluid rounded-4"
+                         style="max-width:200px; max-height:200px;">
+                </div>
+                <!-- Details Section -->
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h3 class="text-center mb-3">{{ item.product.title }}</h3>
+                        <p class="text-start mb-3 " style="white-space:normal;">{{ item.product.description }}</p>
+                        <h4 class="text-center mb-2">
+                            Original Price: <span class="text-warning">₹{{ item.product.selling_price }}</span>
+                        </h4>
+                        <h4 class="text-center mb-3">
+                            Discounted Price: <span class="text-success">₹{{ item.product.discounted_price }}</span>
+                        </h4>
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <strong class="me-2">Quantity:</strong>
+                            <a href="{% url 'decrease_quantity' item.id %}"
+                               class="btn btn-outline-danger btn-sm me-2">-</a>
+                            <span>{{ item.quantity }}</span>
+                            <a href="{% url 'increase_quantity' item.id %}"
+                               class="btn btn-outline-success btn-sm ms-2">+</a>
+                        </div>
+                        <h5 class="text-center mb-3">Total: ₹{{ item.total_price }}</h5>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-danger btn-sm">Remove</a>
+                            <a href="{% url 'place_order' %}" class="btn btn-warning btn-sm">Place Order</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-center mt-5">Your cart is empty.</p>
+    {% endif %}
+</div>
+{% endblock content %}

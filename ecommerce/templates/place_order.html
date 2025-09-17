@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Place Order{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="container">
+        <div class="row d-flex justify-content-center">
+            <div class="col-6">
+                {% for add in obj %}
+                <div class="card shadow p-3 mb-3 align-items-center">
+                    <h5 class="fw-bold">DELIVERY ADDRESS</h5>
+                    <p><strong>Name:</strong> {{ add.name }}</p>
+                    <p><strong>Phone:</strong> {{ add.phone }}</p>
+                    <p><strong>Locality:</strong> {{ add.locality }}</p>
+                    <p><strong>City:</strong> {{ add.city }}</p>
+                    <p><strong>State:</strong> {{ add.state }}</p>
+                    <p><strong>Pincode:</strong> {{ add.pincode }}</p>
+
+                </div>
+
+                    <div class="card shadow p-3 mb-3 align-items-center">
+                        <h5 class="fw-bold"> PRODUCT DETAILS</h5>
+                        {% for p in pro %}
+                        <p>Product: {{p.product}}</p>
+                        <p>Quantity: {{p.quantity}}</p>
+                        <p>Date: {{p.added_date}}</p>
+            
+                        <h3>RS:{{total}}</h3>
+
+
+                        <form method="post" action="{% url 'confirm_order' p.product.id add.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success w-100">Confirm Order</button>
+                        </form>
+
+                        {% endfor %}
+                        
+
+                    </div>
+                   
+                </div>
+                
+
+
+                {% empty %}
+                <p class="text-danger">No saved address found.</p>
+                {% endfor %}
+            </div>
+            <br>
+                <br>
+                <br>
+                <br>
+        </div>
+    </div>
+</div>
+{% endblock content %}
